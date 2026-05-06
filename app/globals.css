@@ -1,26 +1,124 @@
+/* ==========================================================================
+   Field Notes — Tailwind v4 setup
+   warm paper · ink · cinnabar accent · Swiss with a pulse
+   ========================================================================== */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* —— Palette —— */
+  --color-paper:   #f4eee0;
+  --color-paper-2: #ebe3d0;
+  --color-paper-3: #e0d6bd;
+  --color-ink:     #1a1813;
+  --color-ink-2:   #3a342c;
+  --color-mute:    #8a8170;
+  --color-mute-2:  #b6ad97;
+  --color-rule:    #cdc3aa;
+  --color-accent:  #b73318;
+
+  /* —— Typography —— */
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* —— Easing —— */
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  /* —— Custom breakpoints —— */
+  --breakpoint-narrow: 960px; /* sidebar collapse */
+  --breakpoint-tiny:   420px; /* extra-small phones */
+
+  /* —— Animations —— */
+  --animate-fn-pulse: fn-pulse 2.4s ease-in-out infinite;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@keyframes fn-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html, body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.005em;
+    text-rendering: optimizeLegibility;
+    min-height: 100%;
+  }
+
+  ::selection { background: var(--color-accent); color: var(--color-paper); }
+  a { color: inherit; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* —— Page-content entrance cascade ——
+   Every direct child of the page wrapper (.fn-page) starts at
+   opacity 0 / translateY(8px) and eases up to its resting state.
+   The wrapper has display:contents so children flow into <main>
+   directly; :nth-child gives a 60ms stagger.
+
+   We use a plain class (not Tailwind's `group/page`) so that the
+   selector with the `>` combinator and :nth-child survives Tailwind
+   v4's parser intact. */
+
+.fn-page > * {
+  transition:
+    opacity 600ms ease-out,
+    transform 600ms ease-out;
 }
+.fn-page[data-mounted="false"] > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.fn-page[data-mounted="true"] > *:nth-child(1) { transition-delay:   0ms; }
+.fn-page[data-mounted="true"] > *:nth-child(2) { transition-delay:  60ms; }
+.fn-page[data-mounted="true"] > *:nth-child(3) { transition-delay: 120ms; }
+.fn-page[data-mounted="true"] > *:nth-child(4) { transition-delay: 180ms; }
+.fn-page[data-mounted="true"] > *:nth-child(5) { transition-delay: 240ms; }
+.fn-page[data-mounted="true"] > *:nth-child(6) { transition-delay: 300ms; }
+.fn-page[data-mounted="true"] > *:nth-child(n+7) { transition-delay: 360ms; }
+
+/* —— Custom utilities —— */
+
+/* Faint horizontal "ruled paper" lines on the layout root.
+   Used as a single class on the page-shell root. */
+@utility ruled-paper {
+  &::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(
+      rgba(26, 24, 19, 0) 0,
+      rgba(26, 24, 19, 0) 31px,
+      rgba(26, 24, 19, 0.04) 32px
+    );
+    background-size: 100% 32px;
+    pointer-events: none;
+    opacity: 0.7;
+    z-index: 0;
+  }
+  @media (max-width: 960px) {
+    &::before {
+      background-size: 100% 28px;
+      opacity: 0.5;
+    }
+  }
+}
+
+/* Subtle film-grain texture for image overlays.
+   Inlined SVG fractalNoise — too long for an arbitrary value. */
+@utility noise-grain {
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPScxNjAnIGhlaWdodD0nMTYwJz48ZmlsdGVyIGlkPSduJz48ZmVUdXJidWxlbmNlIHR5cGU9J2ZyYWN0YWxOb2lzZScgYmFzZUZyZXF1ZW5jeT0nMC44NScgbnVtT2N0YXZlcz0nMicgc2VlZD0nNCcgc3RpdGNoVGlsZXM9J3N0aXRjaCcvPjxmZUNvbG9yTWF0cml4IHZhbHVlcz0nMCAwIDAgMCAwLjEgMCAwIDAgMCAwLjEgMCAwIDAgMCAwLjA4IDAgMCAwIDAuNTUgMCcvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPScxMDAlJyBoZWlnaHQ9JzEwMCUnIGZpbHRlcj0ndXJsKCNuKScvPjwvc3ZnPg==");
+}
+

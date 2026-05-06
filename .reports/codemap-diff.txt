@@ -1,0 +1,81 @@
+codemap scan — 2026-05-06
+=========================
+
+mode: initial generation (no prior codemaps existed)
+
+scope
+-----
+project       : portfolio-v3
+project type  : Next.js 16 App Router single app (frontend-only)
+package mgr   : pnpm
+files scanned : 14 source (.ts/.tsx) + 1 css + 4 config
+
+files written
+-------------
+docs/CODEMAPS/architecture.md
+docs/CODEMAPS/frontend.md
+docs/CODEMAPS/backend.md
+docs/CODEMAPS/data.md
+docs/CODEMAPS/dependencies.md
+
+source inventory
+----------------
+app/layout.tsx
+app/page.tsx
+app/data.ts
+app/globals.css
+app/components/Chrome.tsx
+app/components/CategoryFilter.tsx
+app/components/FieldImage.tsx
+app/components/Interactive.tsx           [unused — not imported anywhere]
+app/about/page.tsx
+app/projects/page.tsx
+app/projects/[slug]/page.tsx
+app/writing/page.tsx
+app/writing/[slug]/page.tsx
+
+routes
+------
+GET /                 (RSC, static)
+GET /writing          (RSC, static)
+GET /writing/[slug]   (RSC, static, generateStaticParams)
+GET /projects         (RSC, static)
+GET /projects/[slug]  (RSC, static, generateStaticParams)
+GET /about            (RSC, static)
+
+dependencies (initial)
+----------------------
+runtime : next@16.2.4, react@19.2.4, react-dom@19.2.4
+dev     : tailwindcss@^4, @tailwindcss/postcss@^4, typescript@^5,
+          @types/node@^20, @types/react@^19, @types/react-dom@^19,
+          eslint@^9, eslint-config-next@16.2.4, ws@^8.20.0
+external services : none
+runtime env vars  : none consumed
+
+architecture notes
+------------------
+- No backend: no app/api routes, no middleware, no server actions, no DB.
+- Single content source: app/data.ts (POSTS, PROJECTS, CATEGORIES, ABOUT).
+- Static rendering: all dynamic routes pre-rendered via generateStaticParams.
+- Custom CSS only: globals.css (~1000 lines, fn-/fi- prefixed classes).
+  Tailwind v4 is installed but not used by any component; consider removing
+  if no near-term plan to adopt utility classes.
+- Three "use client" boundaries: Chrome.tsx, CategoryFilter.tsx, Interactive.tsx.
+
+staleness warnings
+------------------
+- app/components/Interactive.tsx: dead code (no imports). References Tailwind
+  classes (bg-cinnabar, text-paper) that have no theme configuration. Either
+  delete or wire into the design system.
+- public/*.svg: only the default Next.js template files (file/globe/next/
+  vercel/window). Not referenced by any component. Safe to delete.
+- README.md: still the create-next-app boilerplate (no project-specific info).
+
+next scan
+---------
+On the next /update-codemaps run, expect a diff if any of:
+  - new files under app/**
+  - new entries in package.json#dependencies
+  - new exports from app/data.ts
+  - new "use server" / "use client" directives
+  - new app/api/** route handlers
