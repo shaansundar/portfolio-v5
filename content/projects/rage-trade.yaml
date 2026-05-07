@@ -1,0 +1,40 @@
+title: Rage Trade Perpetuals
+year: "2024"
+role: Web3 Frontend Developer (Lead)
+client: Rage Trade
+duration: Nov 2023 – Jun 2024
+team: Frontend lead, alongside design and protocol engineers
+summary: >-
+  Owned the user-facing surface of Rage Trade's perpetuals trading platform —
+  orderbook, positions, charting, and wallet flows. Led the frontend team
+  through a year of feature work and UX revisions.
+tags:
+  - Next.js
+  - TypeScript
+  - WAGMI
+  - Viem
+  - Perpetuals
+  - DeFi
+coverTone: deep
+coverSubject: a perpetuals trading interface, after-hours
+shots:
+  - tone: deep
+    subject: positions and PnL panel
+  - tone: cool
+    subject: chart hover state with tooltips
+sections:
+  - h: The brief
+    p: >-
+      Rage Trade needed a frontend lead for their perpetuals platform. That
+      meant the orderbook, the chart, the positions panel, the wallet flow —
+      everything traders touch, every time they trade.
+  - h: What I did
+    p: >-
+      Planned features with design and protocol, then built them out. Led the
+      frontend team through implementation, kept UX consistent across releases,
+      and pushed UI improvements that traders actually noticed.
+  - h: Reflection
+    p: >-
+      Trading interfaces are forgiving until they aren't — and the day they
+      aren't is the day someone's position is on the line. End-to-end coverage
+      of the critical trading paths is the thing I'd push earlier next time.

@@ -1,0 +1,40 @@
+title: Account Abstraction Dashboard
+year: "2023"
+role: Fullstack Blockchain Developer (Lead)
+client: Biconomy
+duration: Oct 2022 – Oct 2023
+team: Frontend lead, design, and SDK engineers
+summary: >-
+  Led Biconomy's Account Abstraction and Paymaster Dashboard end to end —
+  design, architecture, UI, and the component library — while keeping the
+  Gasless Dashboard and Hyphen Bridge running alongside.
+tags:
+  - Next.js
+  - TypeScript
+  - EIP-4337
+  - EIP-2771
+  - EIP-3074
+  - Account Abstraction
+coverTone: cool
+coverSubject: an account-abstraction dashboard, in pieces
+shots:
+  - tone: muted
+    subject: paymaster policy editor
+  - tone: warm
+    subject: gasless transaction inspector
+sections:
+  - h: The brief
+    p: >-
+      Biconomy was building the developer surface for Account Abstraction. I
+      owned the dashboard — design, architecture, component library — and kept
+      Gasless Dashboard and Hyphen Bridge alive in the same codebase.
+  - h: EIP-everything
+    p: >-
+      I learned EIP-4337, EIP-2771, and EIP-3074 in production. Shipped features
+      against each, hunted the bugs they surfaced, and made sure the dashboard
+      and the SDK told developers the same story.
+  - h: What stuck
+    p: >-
+      Account Abstraction is a deceptively wide topic. The hardest part wasn't
+      the standards themselves — it was making the dashboard explainable to a
+      developer who'd never read them.

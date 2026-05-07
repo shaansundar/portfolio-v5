@@ -63,6 +63,7 @@ export default async function AboutPage() {
           <FieldImage
             tone="warm"
             subject="a portrait of the author, mid-thought"
+            src="/author.jpg"
             aspect="3/4"
           />
           <div className="flex flex-col gap-1.5 py-4 border-y border-dashed border-rule">
