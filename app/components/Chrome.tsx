@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
+
+const trackSocial = (platform: string, location: "sidebar" | "footer") =>
+  track("social_click", { platform, location });
 
 export type Active =
   | "home"
@@ -91,7 +95,11 @@ const ELSEWHERE_LINK_INNER_CLASS =
 function Elsewhere() {
   return (
     <div className="flex flex-col gap-1 pt-[14px] border-t border-dashed border-rule">
-      <a href="mailto:shaan.idtindia@gmail.com" className={ELSEWHERE_LINK_CLASS}>
+      <a
+        href="mailto:shaan.idtindia@gmail.com"
+        className={ELSEWHERE_LINK_CLASS}
+        onClick={() => trackSocial("email", "sidebar")}
+      >
         <span className={ELSEWHERE_LINK_INNER_CLASS}>email →</span>
       </a>
       <a
@@ -99,6 +107,7 @@ function Elsewhere() {
         target="_blank"
         rel="noreferrer noopener"
         className={ELSEWHERE_LINK_CLASS}
+        onClick={() => trackSocial("twitter", "sidebar")}
       >
         <span className={ELSEWHERE_LINK_INNER_CLASS}>twitter →</span>
       </a>
@@ -107,6 +116,7 @@ function Elsewhere() {
         target="_blank"
         rel="noreferrer noopener"
         className={ELSEWHERE_LINK_CLASS}
+        onClick={() => trackSocial("github", "sidebar")}
       >
         <span className={ELSEWHERE_LINK_INNER_CLASS}>github →</span>
       </a>
@@ -115,6 +125,7 @@ function Elsewhere() {
         target="_blank"
         rel="noreferrer noopener"
         className={ELSEWHERE_LINK_CLASS}
+        onClick={() => trackSocial("linkedin", "sidebar")}
       >
         <span className={ELSEWHERE_LINK_INNER_CLASS}>linkedin →</span>
       </a>
@@ -123,6 +134,7 @@ function Elsewhere() {
         target="_blank"
         rel="noreferrer noopener"
         className={ELSEWHERE_LINK_CLASS}
+        onClick={() => trackSocial("telegram", "sidebar")}
       >
         <span className={ELSEWHERE_LINK_INNER_CLASS}>telegram →</span>
       </a>
@@ -380,19 +392,47 @@ function Footer() {
       <div className="grid grid-cols-[1fr_1fr_2fr] gap-8 max-narrow:grid-cols-1 max-narrow:gap-6">
         <div className="flex flex-col gap-1.5">
           <div className="font-mono text-[10.5px] text-mute uppercase tracking-[0.1em] mb-2">find me</div>
-          <a href="mailto:shaan.idtindia@gmail.com" className={FOOTER_FIND_LINK_CLASS}>
+          <a
+            href="mailto:shaan.idtindia@gmail.com"
+            className={FOOTER_FIND_LINK_CLASS}
+            onClick={() => trackSocial("email", "footer")}
+          >
             <span className={FOOTER_FIND_LINK_INNER_CLASS}>email →</span>
           </a>
-          <a href="https://x.com/0xNotthatsundar" target="_blank" rel="noreferrer noopener" className={FOOTER_FIND_LINK_CLASS}>
+          <a
+            href="https://x.com/0xNotthatsundar"
+            target="_blank"
+            rel="noreferrer noopener"
+            className={FOOTER_FIND_LINK_CLASS}
+            onClick={() => trackSocial("twitter", "footer")}
+          >
             <span className={FOOTER_FIND_LINK_INNER_CLASS}>twitter →</span>
           </a>
-          <a href="https://github.com/shaansundar" target="_blank" rel="noreferrer noopener" className={FOOTER_FIND_LINK_CLASS}>
+          <a
+            href="https://github.com/shaansundar"
+            target="_blank"
+            rel="noreferrer noopener"
+            className={FOOTER_FIND_LINK_CLASS}
+            onClick={() => trackSocial("github", "footer")}
+          >
             <span className={FOOTER_FIND_LINK_INNER_CLASS}>github →</span>
           </a>
-          <a href="https://linkedin.com/in/notthatsundar" target="_blank" rel="noreferrer noopener" className={FOOTER_FIND_LINK_CLASS}>
+          <a
+            href="https://linkedin.com/in/notthatsundar"
+            target="_blank"
+            rel="noreferrer noopener"
+            className={FOOTER_FIND_LINK_CLASS}
+            onClick={() => trackSocial("linkedin", "footer")}
+          >
             <span className={FOOTER_FIND_LINK_INNER_CLASS}>linkedin →</span>
           </a>
-          <a href="https://t.me/shaansundar" target="_blank" rel="noreferrer noopener" className={FOOTER_FIND_LINK_CLASS}>
+          <a
+            href="https://t.me/shaansundar"
+            target="_blank"
+            rel="noreferrer noopener"
+            className={FOOTER_FIND_LINK_CLASS}
+            onClick={() => trackSocial("telegram", "footer")}
+          >
             <span className={FOOTER_FIND_LINK_INNER_CLASS}>telegram →</span>
           </a>
         </div>

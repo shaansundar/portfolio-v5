@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { PageShell } from "./components/Chrome";
 
@@ -36,6 +37,7 @@ export default function RootLayout({
     >
       <body>
         <PageShell>{children}</PageShell>
+        <Analytics />
       </body>
     </html>
   );

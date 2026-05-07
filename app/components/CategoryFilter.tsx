@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { track } from "@vercel/analytics";
 import type { Category, PostMeta } from "../types";
 import { fnDate, fnYear } from "../types";
 
@@ -24,6 +25,11 @@ export function CategoryFilter({
 }: Props) {
   const [activeCat, setActiveCat] = useState<string>("all");
 
+  const selectCategory = (id: string) => {
+    setActiveCat(id);
+    track("category_filter", { category: id });
+  };
+
   const filtered = useMemo(() => {
     const list = activeCat === "all"
       ? posts
@@ -45,7 +51,7 @@ export function CategoryFilter({
   return (
     <>
       <div className={`${catsScrollMobile} ${catsDesktopShared} ${catsVariantDesktop}`}>
-        <CatButton onClick={() => setActiveCat("all")} active={activeCat === "all"}>
+        <CatButton onClick={() => selectCategory("all")} active={activeCat === "all"}>
           <span className="font-semibold text-mute-2 group-data-[active=true]/cat:text-paper group-data-[active=true]/cat:opacity-70">+</span>
           all
           {showCounts && (
@@ -57,7 +63,7 @@ export function CategoryFilter({
         {categories.map((c) => {
           const count = posts.filter((p) => p.cats.includes(c.id)).length;
           return (
-            <CatButton key={c.id} onClick={() => setActiveCat(c.id)} active={activeCat === c.id}>
+            <CatButton key={c.id} onClick={() => selectCategory(c.id)} active={activeCat === c.id}>
               <span className="font-semibold text-mute-2 group-data-[active=true]/cat:text-paper group-data-[active=true]/cat:opacity-70">+</span>
               {c.label.toLowerCase()}
               {showCounts && (
